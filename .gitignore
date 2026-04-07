@@ -1,31 +1,50 @@
-# Built things
-_Debug/
-Compiled/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circle Speed Game</title>
+    <style>
+        body { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #282c34; color: white; font-family: sans-serif; }
+        canvas { border: 5px solid #61dafb; border-radius: 50%; background: #20232a; }
+        .info { margin-top: 20px; text-align: center; }
+        button { padding: 10px 20px; font-size: 1.2rem; cursor: pointer; background: #61dafb; border: none; border-radius: 5px; color: #282c34; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Circle Runner</h1>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div class="info">
+        <p>Laps: <span id="lapCount">0</span> | Speed: <span id="speedVal">1.0</span>x</p>
+        <button id="actionBtn">PRESS SPACE / CLICK</button>
+    </div>
 
-# AudioCache can be rebuilt from sources
-AudioCache/
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const lapDisplay = document.getElementById('lapCount'), speedDisplay = document.getElementById('speedVal');
+        let angle = 0, speedMultiplier = 1, laps = 0;
+        const radius = 150, centerX = 200, centerY = 200;
 
-# Lockfile
-_OpenInEditor.lock
+        function update() {
+            angle += 0.05 * speedMultiplier;
+            if (angle >= Math.PI * 2) {
+                angle = 0; laps++; speedMultiplier += 0.2;
+                lapDisplay.innerText = laps; speedDisplay.innerText = speedMultiplier.toFixed(1);
+            }
+            draw();
+            requestAnimationFrame(update);
+        }
 
-# User settings
-Game.agf.user
-*.crm.user
+        function draw() {
+            ctx.clearRect(0, 0, 400, 400);
+            ctx.beginPath(); ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.strokeStyle = '#444'; ctx.lineWidth = 10; ctx.stroke();
+            const px = centerX + Math.cos(angle) * radius, py = centerY + Math.sin(angle) * radius;
+            ctx.beginPath(); ctx.arc(px, py, 15, 0, Math.PI * 2);
+            ctx.fillStyle = '#61dafb'; ctx.fill();
+        }
+        update();
+    </script>
+</body>
+</html>
 
-# Backups
-Game.agf.bak
-backup_acsprset.spr
-
-# Memory dumps
-*.dmp
-
-# Temporary files
-# temporarily created during sprite or room background compression
-~aclzw.tmp
-# temporary, main game data, before getting packed into exe
-game28.dta
-# temporary build of the game before being moved to Compiled/ folder
-*.exe
-
-# Log files
-warnings.log
